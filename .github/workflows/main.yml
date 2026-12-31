@@ -10,10 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip project and add missing Bundle import
+      - name: Unzip project and tune voice speed
         run: |
           unzip -o HeyBroo_Step6_CloudAPK_Android.zip
           sed -i 's/import android.os.Build/import android.os.Build\nimport android.os.Bundle/' HeyBruhh/app/src/main/java/com/heybruhh/assistant/VoiceForegroundService.kt
+          sed -i 's/tts?.language = Locale.US/tts?.language = Locale.US\n            tts?.setSpeechRate(0.78f)\n            tts?.setPitch(0.95f)/' HeyBruhh/app/src/main/java/com/heybruhh/assistant/VoiceForegroundService.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
