@@ -10,8 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip project
-        run: unzip -o HeyBroo_Step6_CloudAPK_Android.zip
+      - name: Unzip project and add missing Bundle import
+        run: |
+          unzip -o HeyBroo_Step6_CloudAPK_Android.zip
+          sed -i 's/import android.os.Build/import android.os.Build\nimport android.os.Bundle/' HeyBruhh/app/src/main/java/com/heybruhh/assistant/VoiceForegroundService.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
